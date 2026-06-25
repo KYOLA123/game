@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>WildQuest - Identification Challenge</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    
+    <script src="tailwind-config.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <div class="background-jungle" id="main-background" style="background-image: url('https://lh3.googleusercontent.com/aida/AP1WRLuRi-a_atNRSoMfAUCpBKl1rpXT3oIINOjc_vhJx7TpW85TSVK73eNwgRL-ja1G9AuA5lO2GqihDQrJ-kHNzMeGxKVxsCRArj5Mf-04q70Uz9-HBmBqY5Glza8f03lEMfk3UsOfwvaLRgSPNnKiR78SvA-cX_d85NyAbjCfFwIHtk2c16YzaRDyrtjwPNnDOIMsP0hWCtMRZnZg92DWIdWgLckvYQNVaF5cMO-zBLTMUnLSyxr8danSE5XK')"></div>
+
+    <header class="fixed top-0 w-full z-50 bg-surface/40 backdrop-blur-3xl border-b border-white/10 px-container-margin py-4 flex items-center justify-between">
+        <div class="font-label-md text-white text-base opacity-90" id="stage-counter">Stage 1 of 9</div>
+        <div class="w-32 sm:w-48 bg-white/10 h-2 rounded-full overflow-hidden">
+            <div class="bg-primary h-full transition-all duration-500" id="progress-bar" style="width: 0%"></div>
+        </div>
+    </header>
+
+    <main class="flex-grow flex items-center justify-center pt-24 pb-12 px-container-margin relative overflow-hidden">
+        <div class="light-leak-purple top-[-100px] left-[-100px]"></div>
+        <div class="light-leak-blue bottom-[-100px] right-[-100px]"></div>
+        
+        <div class="max-w-4xl w-full grid grid-cols-1 md:grid-cols-12 gap-8 items-center relative z-10">
+            <div class="md:col-span-12 flex flex-col items-center">
+                <div class="liquid-glass-container p-8 rounded-xl w-full max-w-2xl flex flex-col items-center space-y-8">
+                    <div class="text-center">
+                        <h2 class="font-headline-md text-headline-md text-white mb-2">Identification Challenge</h2>
+                        <p class="font-body-md text-body-md text-on-surface-variant opacity-80" id="game-prompt">Observe the details carefully. What predator is this?</p>
+                    </div>
+
+                    <div class="tiger-frame w-full aspect-video md:aspect-square max-w-xs group cursor-zoom-in">
+                        <img alt="Animal Portrait" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" id="animal-image" src="https://lh3.googleusercontent.com/aida/AP1WRLvqv4ndPbR3t47NOQySyen-IIrItGjwm48G-fbcvhWtP1ZMako-kjEgpU8emARg35UXgcS2EBIfgGi9P3qxvDpLh13IW0lY_tsCTNJfk_fVw-v8S-Y2bTWr6_Xc2ZWCA74ff2bbNSrKe5FasavpmfqeMxeZpxIKK8rsaB79McvGzOdsa1oR1FWnr6zmh4N5zwTh4orO2Sy9cU5qykJjdPEftDqd1S6U4p4gm6OOssZO4gZTPz03Lxk16t73">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-6">
+                            <span class="font-label-md text-label-md text-white bg-white/20 backdrop-blur-md px-4 py-2 rounded-full border border-white/30">View Close-up</span>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap justify-center gap-3 mt-6" id="letter-container">
+                        <div class="letter-box active" data-index="0"></div>
+                        <div class="letter-box" data-index="1"></div>
+                        <div class="letter-box" data-index="2"></div>
+                        <div class="letter-box" data-index="3"></div>
+                        <div class="letter-box" data-index="4"></div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-stack-gap w-full justify-center pt-4">
+                        <button class="glass-pill reveal-hint-btn flex items-center justify-center gap-2 px-8 py-3 rounded-full font-label-md text-label-md text-primary" onclick="revealHint()">
+                            <span class="material-symbols-outlined text-[20px]">lightbulb</span>
+                            Reveal Hint
+                        </button>
+                        <button class="glass-pill flex items-center justify-center gap-2 px-8 py-3 rounded-full font-label-md text-label-md text-on-surface-variant opacity-60" onclick="skipLevel()">
+                            <span class="material-symbols-outlined text-[20px]">skip_next</span>
+                            Skip Level
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <input autofocus class="opacity-0 absolute pointer-events-none" id="hidden-input" type="text">
+
+    <script src="game.js"></script>
+</body>
+</html>
